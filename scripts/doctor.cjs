@@ -48,24 +48,7 @@ if (require.main === module) {
       process.version +
       (process.versions.node === pinned ? ' (tested version)' : ' (tested with ' + pinned + ')'),
   );
-  const files = [
-    'server.cjs',
-    'index.html',
-    'style.css',
-    'app.js',
-    'audio.js',
-    'music.js',
-    'profile.js',
-    'practice.js',
-    'assets/kit.js',
-    'assets/icons.js',
-    'assets/dm-sans.woff2',
-    'assets/mark.svg',
-    'assets/hunt.svg',
-    'assets/steps.svg',
-    'assets/groove.svg',
-    'assets/grain.svg',
-  ];
+  const files = ['server.cjs', ...require('./site.cjs').files];
   const missing = files.filter((file) => !fs.existsSync(path.join(root, file)));
   if (missing.length) {
     console.error('  Missing files — restore the full project folder.\n  ' + missing.join('\n  '));

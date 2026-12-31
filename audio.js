@@ -154,7 +154,7 @@ const Studio = (() => {
     const ticket = session;
     ready();
     if (!navigator.mediaDevices?.getUserMedia)
-      throw Error('Open Bassroom in a browser on localhost to use audio input.');
+      throw Error('Use a browser with microphone support and open Bassroom over HTTPS or on localhost.');
     const incoming = await navigator.mediaDevices.getUserMedia({
       video: false,
       audio: {

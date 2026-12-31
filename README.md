@@ -2,7 +2,13 @@
 
 Learn the fretboard, walk through scales and play short funk and soul grooves. Tap the fretboard or connect a bass to get pitch feedback. Start with a four-string bass in standard E–A–D–G tuning.
 
-## Quick start
+## [Play Bassroom](https://lurecas.github.io/bassroom-play/)
+
+Choose **Note hunt** and tap the fretboard to try a few notes. You can play without a microphone. For a connected bass, open **Connect bass** and grant microphone access. Bassroom checks pitch on your device.
+
+USB input has been tested with the Harley Benton DNAfx Bass Mobile in Chrome on macOS. iPad users can try the touch controls in Safari. Compatibility with the DNAfx on iPadOS is unconfirmed.
+
+## Run locally
 
 With Node.js and Make installed, run these two commands in the project folder.
 
@@ -11,7 +17,7 @@ make doctor
 make start
 ```
 
-Open [Bassroom](http://127.0.0.1:4531/) and choose **Connect bass**. Press **Ctrl+C** in the terminal to stop the server. Run `make` for the command list.
+Open [your local Bassroom](http://127.0.0.1:4531/) and choose **Connect bass**. Press **Ctrl+C** in the terminal to stop the server. Run `make` for the command list.
 
 **Without Make**, use `node scripts/doctor.cjs` and `node server.cjs`. On macOS you can also double-click **Start Bassroom.command**.
 
@@ -23,7 +29,7 @@ Open [Bassroom](http://127.0.0.1:4531/) and choose **Connect bass**. Press **Ctr
 | --- | --- |
 | Practice by clicking the fretboard | A modern browser with JavaScript and Web Audio. Open `index.html` directly from the project folder. |
 | Play through the DNAfx | Use the recommended setup above, allow microphone access and connect the DNAfx to your computer with a USB **data** cable. Headphones are recommended. |
-| Sync code between computers | [GitHub Desktop](https://github.com/apps/desktop) **or** [Git](https://git-scm.com/install/), to clone the source. |
+| Sync code between computers | [GitHub Desktop](https://github.com/apps/desktop) **or** [Git](https://git-scm.com/install/) to clone the source. |
 
 Once you have the project folder, you can practice offline. The app includes its fonts, illustrations and drum samples. **No `npm install` or build step is needed to play.**
 
@@ -85,7 +91,7 @@ Treat those times as suggestions. Stop when you still want another pass. A low G
 
 ## Switching computers and saving progress
 
-Practice history and audio preferences stay in your browser, so use the same browser and address to see your saved history.
+Practice history stays in the browser you use to play. The hosted app and the local version have separate histories, even on the same device.
 
 Audio is analysed in memory with Web Audio. No recordings are saved or uploaded. Settings, an input identifier, review weights and up to 1,000 round summaries stay in this browser’s local storage. Clearing site data clears that history.
 
@@ -116,9 +122,13 @@ Run setup once per checkout and again when the lockfile changes. The test runner
 1. Start a branch from an up-to-date `main`. For a bug fix, first add a test that reproduces the problem.
 2. Keep music and pitch rules in `music.js`, scoring and round transitions in `practice.js`, and saved data in `profile.js`. Exercise these directly with Node tests. Coverage across those three files must reach 95% of lines, 95% of functions and 90% of branches.
 3. For changes to `app.js`, `audio.js` or the UI, add a browser scenario in `tests/browser/`. Use the shared fixtures, the simulated input and the Playwright clock for timed interactions. Check the physical DNAfx after changes to audio handling.
-4. Run `make check`, push the branch and wait for [Regression checks](https://github.com/lurecas/bassroom-play/actions/workflows/checks.yml) before merging. GitHub Actions runs the same commands on pushes and pull requests. Use a pull request for changes to `main` and wait for the checks to pass.
+4. Run `make check`, push your branch and open a pull request. The branch must be up to date with `main` and pass [Regression checks](https://github.com/lurecas/bassroom-play/actions/workflows/checks.yml) before merging.
 
 Run a single scenario with `npm run test:browser -- --grep "timed funk"`. On failure, Playwright saves a screenshot and trace in `test-results/`. Open the trace with `npx playwright show-trace <path-to-trace.zip>` using the actual file path. CI keeps failed browser diagnostics for seven days.
+
+### GitHub Pages
+
+After checks pass on a push to `main`, GitHub Actions publishes the files listed in `scripts/site.cjs`. Pull requests run the tests without deploying. To inspect the site locally, run `node scripts/site.cjs _site` with a fresh output directory.
 
 ### Compatibility with existing practice logs
 
