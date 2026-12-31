@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 165 136" fill="#22211f">
+<g transform="rotate(20 100 85)">
+<circle cx="99" cy="91" r="63"/>
+<g fill="none" stroke="#fff2b0" stroke-width="1.3">
+<circle cx="99" cy="91" r="57" stroke-dasharray="75 100 66 130"/>
+<circle cx="99" cy="91" r="53" stroke-dasharray="60 110" stroke-dashoffset="-13"/>
+<circle cx="99" cy="91" r="49" stroke-dasharray="57 98" stroke-dashoffset="12"/>
+<circle cx="99" cy="91" r="45" stroke-dasharray="27 115" stroke-dashoffset="-7"/>
+<circle cx="99" cy="91" r="41" stroke-dasharray="34 95" stroke-dashoffset="-22"/>
+<circle cx="99" cy="91" r="34" stroke-dasharray="58 49" stroke-dashoffset="12"/>
+</g>
+<circle cx="99" cy="91" r="25" fill="#fff5d5"/>
+<path d="M74 91a25 25 0 0 1 50 0z" fill="#ff754d"/>
+<path d="M74 91H124M87 104H111M91 109H107" fill="none" stroke="#22211f" stroke-width="2"/>
+<circle cx="99" cy="91" r="6"/><circle cx="99" cy="91" r="2.8" fill="#ffdc74"/>
+</g>
+<g stroke="#22211f" stroke-width="2.7" stroke-linecap="round" fill="none">
+<path d="M33 59C42 37 61 22 86 17M29 46Q39 29 56 21M148 36L157 28M139 29L142 21M23 104L12 109M25 113L20 119"/>
+</g>
+<path d="M18 60Q17 72 6 74Q17 75 18 88Q20 75 31 74Q19 72 18 60M111 5Q110 13 102 14Q110 15 111 23Q112 15 120 14Q112 13 111 5"/>
+</svg>

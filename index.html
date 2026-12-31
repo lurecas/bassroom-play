@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f6f2" />
+    <meta
+      name="description"
+      content="Learn bass notes, scales and rhythm by playing. A private, offline practice room."
+    />
+    <title>Bassroom · Practice</title>
+    <link rel="icon" href="assets/mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="assets/icons.js"></script>
+    <script defer src="assets/kit.js"></script>
+    <script defer src="music.js"></script>
+    <script defer src="profile.js"></script>
+    <script defer src="practice.js"></script>
+    <script defer src="audio.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#practice"
+          ><img src="assets/mark.svg" alt="" width="39" height="39" />Bassroom</a
+        >
+        <nav aria-label="Main"></nav>
+        <div id="actions"></div>
+      </div>
+    </header>
+    <main class="wrap" id="app"></main>
+    <dialog id="dialog" aria-labelledby="modal-heading"></dialog>
+    <div id="toast" role="status"></div>
+    <div class="sr" id="announce" aria-live="polite"></div>
+    <noscript>Enable JavaScript to play the exercises in Bassroom.</noscript>
+  </body>
+</html>
