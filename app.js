@@ -771,8 +771,8 @@ function audioSetup() {
   const live = Studio.connected;
   modal(
     'audio',
-    `<div class="setup"><ol><li>Plug the DNAfx into your bass and connect it to your Mac with a USB data cable.</li>
-    <li>Use Clean Finger, turn off effects and drums, and plug headphones into the DNAfx.</li>
+    `<div class="setup"><ol><li>Connect your bass to a compatible audio interface. Use a USB data cable to connect the interface to your device.</li>
+    <li>Use headphones and a clean tone. On the DNAfx, choose Clean Finger and turn off effects and drums.</li>
     <li>Allow microphone access and choose the USB input. Pluck one open string at a time.</li></ol></div>
     ${
       live
@@ -875,8 +875,8 @@ async function enable(deviceId = '', auto = true) {
     inputMessage =
       {
         NotAllowedError:
-          'Microphone access is off. Allow it in your browser and macOS Privacy & Security, then try again.',
-        NotFoundError: 'No input found. Check the USB cable and your Mac’s Sound settings.',
+          'Microphone access is off. Allow access in your browser and device settings, then try again.',
+        NotFoundError: 'No input found. Check the USB cable and your device’s audio input settings.',
         NotReadableError: 'The input is busy. Close other audio apps and try again.',
         OverconstrainedError: 'That input is unavailable. Reconnect it or use the system input.',
       }[e.name] || e.message;

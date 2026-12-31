@@ -11,16 +11,7 @@ const types = {
   '.svg': 'image/svg+xml',
   '.txt': 'text/plain; charset=utf-8',
 };
-const routes = new Set([
-  'index.html',
-  'app.js',
-  'audio.js',
-  'music.js',
-  'profile.js',
-  'practice.js',
-  'style.css',
-  ...fs.readdirSync(path.join(__dirname, 'assets')).map((s) => 'assets/' + s),
-]);
+const routes = new Set(require('./scripts/site.cjs').files);
 function serve(req, res) {
   const name = req.url.split('?')[0].slice(1) || 'index.html';
   if (!['GET', 'HEAD'].includes(req.method) || !routes.has(name)) {
